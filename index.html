@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Calculator — CodeAlpha</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="glow glow-1"></span>
+    <span class="glow glow-2"></span>
+  </div>
+
+  <main class="app-shell">
+    <section class="calculator-card" aria-label="Calculator">
+      <header class="card-header">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1 class="brand-title">Calculator</h1>
+        </div>
+
+        <button
+          type="button"
+          id="history-toggle-btn"
+          class="icon-btn history-toggle-btn"
+          aria-label="Toggle calculation history"
+          aria-expanded="false"
+          aria-controls="history-panel"
+          title="History"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span class="btn-label">History</span>
+        </button>
+      </header>
+
+      <div class="display-panel" id="display-panel">
+        <div class="display-toolbar">
+          <span class="mode-badge" id="status-badge">Ready</span>
+          <button
+            type="button"
+            id="copy-btn"
+            class="copy-btn"
+            aria-label="Copy result to clipboard"
+            title="Copy result"
+          >
+            <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span id="copy-label">Copy</span>
+          </button>
+        </div>
+
+        <div
+          id="expression-display"
+          class="expression-display"
+          aria-label="Current expression"
+          aria-live="polite"
+        >0</div>
+
+        <div
+          id="result-display"
+          class="result-display is-preview"
+          aria-label="Calculation result"
+          aria-live="polite"
+        ></div>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Calculator keypad">
+        <button type="button" class="key key-utility key-clear" data-action="clear" data-key="Escape" aria-label="All Clear">AC</button>
+        <button type="button" class="key key-utility key-delete" data-action="delete" data-key="Backspace" aria-label="Delete last character">DEL</button>
+        <button type="button" class="key key-utility key-percent" data-value="%" data-key="%" aria-label="Percentage">%</button>
+        <button type="button" class="key key-operator" data-value="/" data-key="/" aria-label="Divide">&divide;</button>
+
+        <button type="button" class="key key-number" data-value="7" data-key="7">7</button>
+        <button type="button" class="key key-number" data-value="8" data-key="8">8</button>
+        <button type="button" class="key key-number" data-value="9" data-key="9">9</button>
+        <button type="button" class="key key-operator" data-value="*" data-key="*" aria-label="Multiply">&times;</button>
+
+        <button type="button" class="key key-number" data-value="4" data-key="4">4</button>
+        <button type="button" class="key key-number" data-value="5" data-key="5">5</button>
+        <button type="button" class="key key-number" data-value="6" data-key="6">6</button>
+        <button type="button" class="key key-operator" data-value="-" data-key="-" aria-label="Subtract">&minus;</button>
+
+        <button type="button" class="key key-number" data-value="1" data-key="1">1</button>
+        <button type="button" class="key key-number" data-value="2" data-key="2">2</button>
+        <button type="button" class="key key-number" data-value="3" data-key="3">3</button>
+        <button type="button" class="key key-operator" data-value="+" data-key="+" aria-label="Add">+</button>
+
+        <button type="button" class="key key-number key-zero" data-value="0" data-key="0">0</button>
+        <button type="button" class="key key-number" data-value="." data-key="." aria-label="Decimal point">.</button>
+        <button type="button" class="key key-equals" data-action="equals" data-key="Enter" aria-label="Equals">=</button>
+      </div>
+
+      <footer class="keyboard-hint" aria-hidden="true">
+        <span>Keyboard: 0&ndash;9, + &minus; &times; &divide; %, Enter, Backspace, Esc</span>
+      </footer>
+    </section>
+
+    <aside id="history-panel" class="history-panel" aria-label="Calculation history">
+      <div class="history-header">
+        <div class="history-title-group">
+          <h2 class="history-title">History</h2>
+          <span id="history-count" class="history-count">0</span>
+        </div>
+        <div class="history-actions">
+          <button
+            type="button"
+            id="clear-history-btn"
+            class="clear-history-btn"
+            aria-label="Clear calculation history"
+            disabled
+          >
+            Clear
+          </button>
+          <button
+            type="button"
+            id="close-history-btn"
+            class="icon-btn close-history-btn"
+            aria-label="Close history"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="history-empty" class="history-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="20" rx="2" />
+          <line x1="8" y1="6" x2="16" y2="6" />
+          <line x1="8" y1="11" x2="10" y2="11" />
+          <line x1="14" y1="11" x2="16" y2="11" />
+          <line x1="8" y1="15" x2="10" y2="15" />
+          <line x1="14" y1="15" x2="16" y2="15" />
+        </svg>
+        <p>No calculations yet</p>
+        <span>Completed calculations appear here. Click any entry to reuse it.</span>
+      </div>
+
+      <ul id="history-list" class="history-list" aria-label="Past calculations"></ul>
+    </aside>
+  </main>
+
+  <div id="history-backdrop" class="history-backdrop" aria-hidden="true"></div>
+</body>
+</html>
